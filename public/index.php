@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once "../config.php";
 if (isset($_SESSION["activity"]) && time() - $_SESSION["activity"] > 1800) {
     session_unset();
     session_destroy();
@@ -8,7 +9,7 @@ if (isset($_SESSION["activity"]) && time() - $_SESSION["activity"] > 1800) {
 }
 $_SESSION["activity"] = time();
 
-if(isset($_SESSION["id"]) && $_SESSION["id"] !== session_id() || isset($_SESSION["user_name"]) && $_SESSION["user_name"] != "leeDoku"){
+if(isset($_SESSION["id"]) && $_SESSION["id"] !== session_id() || isset($_SESSION["user_name-doku"]) && $_SESSION["user_name-dok"] != "leeDoku"){
     session_unset();
     session_destroy();
     header("location: ./");
@@ -27,7 +28,7 @@ if(isset($_SESSION['roles'])) $sessionRole = $_SESSION['roles'];
 use Twig\Loader\FilesystemLoader;
 use Twig\Environment;
 use Factory\ConnectionFactory;
-require_once "../config.php";
+
 spl_autoload_register(function ($class) {
   $class = str_replace('\\', '/', $class);
   require PROJECT_DIRECTORY.'/' .$class . '.php';
