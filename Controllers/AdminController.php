@@ -108,7 +108,7 @@ class AdminController extends Abstract\AbstractController
 
         if (isset($_POST["unset:addSudoku"])) {
           //  die(var_dump($_POST));
-           // $this->verifyCsrfToken($_POST['csrf:csrf_token']);
+            $this->verifyCsrfToken($_POST['csrf:csrf_token']);
             $dokuVariants = $_POST["int:variant_id"];
             unset($_POST["int:variant_id"]);
             $cleanedData = $this->preparePostData($_POST);
@@ -269,13 +269,13 @@ class AdminController extends Abstract\AbstractController
         $variants = $this->dokuManager->getAllVariants();
 
         if (isset($_POST["unset:editSudoku"])) {
-           $this->verifyCsrfToken($_POST['csrf:csrf_token']);
-            $dokuVariants = $_POST["int:variant"];
-            unset($_POST["int:variant"]);
+            $this->verifyCsrfToken($_POST['csrf:csrf_token']);
+            $dokuVariants = $_POST["int:variant_id"];
+            unset($_POST["int:variant_id"]);
             $cleanedData = $this->preparePostData($_POST);
             $puzzleId = $cleanedData["doku_id"];
                 $dokuVariants["doku_id"] = $puzzleId;
-            $editSoduku = $this->adminManager->editSudoku($cleanedData);
+                $this->adminManager->editSudoku($cleanedData);
                 $this->adminManager->removeCurrentVariantsFromPuzzle($puzzleId);
                 $this->adminManager->addSudokuVariantsToLatestPuzzle($dokuVariants);
             header("Location: ?route=showDetails&id=$puzzleId");

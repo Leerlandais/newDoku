@@ -90,9 +90,9 @@ class AdminManager extends AbstractManager
         $stmt->execute();
     }
 
-    public function editSudoku(array $data) : bool
+    public function editSudoku(array $data) : void
     {
-        return $this->updateAnything($data, "doku_id", $data["doku_id"], "doku_dokus");
+        $this->updateAnything($data, "doku_id", $data["doku_id"], "doku_dokus");
     }
 
     public function removeCurrentVariantsFromPuzzle(int $dokuId) : void

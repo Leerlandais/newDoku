@@ -4,79 +4,145 @@
 
 {% endblock %}
 {% block content %}
-
-    <div class="w-fit mx-auto text-center border border-blue-500 rounded-xl p-10 mt-12">
+    <section class="bg-surface-cream shadow-md p-space-lg md:p-space-xl relative overflow-hidden mb-4">
+        <h1 class="h1-style mb-4">
+            Edit Puzzle
+        </h1>
+        <section class="flex flex-col md:flex-row md:items-end justify-between gap-space-lg">
+            <div class="flex flex-col gap-space-xs max-w-2xl">
+                <span class="span-style text-red-400 italic">{{ systemMessage ? systemMessage : "" }}</span>
+            </div>
+        </section>
+        {#  #}
+        <!-- Structural Ink Rule along top -->
         <form method="POST">
-            <h3 class="text-xl font-bold pb-4">
-                Edit Sudoku
-            </h3>
-            <label>
-                <input type="text" class="hidden" name="csrf:csrf_token" value="{{ csrfToken }}">
-                <input type="hidden" name="int:doku_id" value="{{ puzzleNow.getDokuId }}">
-            </label>
-            <div>
-                <label class="text-gray-600 font-bold inline-block pb-2"
-                       for="sudokuName">
-                    Sudoku Name
-
-                </label>
-                <input class="border border-gray-400 focus:outline-slate-400 rounded-md w-full shadow-sm px-5 py-2"
-                       type="text"
-                       name="str:doku_title"
-                       id="sudokuName"
-                       value="{{ puzzleNow.getDokuTitle }}"
-                       required
-                       autofocus>
-            </div>
-            <div>
-                <label class="text-gray-600 font-bold inline-block pb-2"
-                       for="sudokuUrl">
-                    Sudoku URL
-
-                </label>
-                <input class="border border-gray-400 focus:outline-slate-400 rounded-md w-full shadow-sm px-5 py-2"
-                       type="text"
-                       name="str:doku_url"
-                       id="sudokuUrl"
-                       value="{{ puzzleNow.getDokuUrl }}"
-                       required>
-            </div>
-            <div>
-                <label class="text-gray-600 font-bold inline-block pb-2"
-                       for="solveTime">
-                    Solve Time
-
-                </label>
-                <input class="border border-gray-400 focus:outline-slate-400 rounded-md w-full shadow-sm px-5 py-2"
-                       type="text"
-                       name="int:doku_duration"
-                       id="solveTime"
-                       value="{{ puzzleNow.getDokuDuration }}"
-                       required>
-            </div>
-            <div class="border border-gray-400 rounded-md w-full shadow-sm mt-2 flex flex-col items-center">
-                {% for variant in variants %}
-                    <div class="flex items-center justify-between">
-                        <label>{{ variant.getVariantName }}
-                            <input type="checkbox" name="int:variant[]" value="{{ variant.getVariantId }}" {% if variant.getVariantName in puzzleNow.getDokuVariantNames %}checked{% endif %} {% if variant.getVariantId == 42 %}checked{% endif %}>
-                        </label>
+            <div class="absolute top-0 left-0 right-0 h-1"></div>
+            <input type="hidden" name="csrf:csrf_token" value="{{ csrfToken }}" required/>
+            <input type="hidden" name="int:doku_id" value="{{ puzzleNow.getDokuId }}">
+            <!-- Row 1: Setter & Timing Constraints -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg">
+                <!-- Setter Selection -->
+                <div class="md:col-span-5 flex flex-col gap-space-xs">
+                    <label class="label-style" for="setterSelect">
+                        <span class="material-symbols-outlined text-sm text-primary">person_search</span>
+                        Setter Name &lpar;{{ setters|length }}&rpar;
+                    </label>
+                    <div class="relative bg-surface-container-lowest">
+                        <select class="w-full bg-transparent font-label-md text-label-md text-on-surface py-space-sm px-space-md appearance-none focus:outline-none focus:bg-surface-container-high transition-colors cursor-pointer"
+                                id="setterSelect" name="int:doku_setter_id" required>
+                            {% for setter in setters %}
+                                <option value="{{ setter.getSetterId }}" {% if setter.getSetterId == puzzleNow.getDokuSetterId %}selected{% endif %}>{{ setter.getSetterName }} &lpar;{{ setter.getSetterCount }}&rpar;</option>
+                            {% endfor %}
+                        </select>
+                        <span class="material-symbols-outlined absolute right-space-md top-1/2 -translate-y-1/2 pointer-events-none text-secondary text-lg">expand_more</span>
                     </div>
-                {% endfor %}
+                </div>
+                <!-- Solve Duration -->
+                <div class="md:col-span-3 flex flex-col gap-space-xs">
+                    <label class="label-style" for="maxSolveTime">
+                        <span class="material-symbols-outlined text-sm text-primary">timer</span>
+                        Solve Time
+                    </label>
+                    <div class="relative bg-surface-container-lowest flex items-center">
+                        <input class="w-full bg-transparent font-label-md text-label-md text-on-surface py-space-sm px-space-md focus:outline-none focus:bg-surface-container-high transition-colors"
+                               id="maxSolveTime"
+                               max="600"
+                               min="1"
+                               placeholder="e.g. 45"
+                               type="number"
+                               name="int:doku_duration"
+                               value="{{ puzzleNow.getDokuDuration }}"
+                               required/>
+                        <span class="font-label-sm text-label-sm text-secondary pr-space-md select-none">MINUTES</span>
+                    </div>
+                </div>
+                <div class="md:col-span-3 flex flex-col gap-space-xs">
+                    <label class="label-style"
+                           for="sudokuUrl">
+                        <span class="material-symbols-outlined text-sm text-primary">link</span>
+                        Puzzle URL
+
+                    </label>
+                    <input class="border border-gray-400 focus:outline-slate-400 rounded-md w-full shadow-sm px-5 py-2"
+                           type="text"
+                           name="str:doku_url"
+                           value="{{ puzzleNow.getDokuUrl }}"
+                           id="sudokuUrl"
+                           required>
+                </div>
+
             </div>
-            <label for="setterName"></label>
-            <select name="int:doku_setter_id" id="setterName" class="select-standard" required>
-                <option value="" disabled selected>Choose Setter</option>
-                {% for setter in setters %}
-                    <option value="{{ setter.getSetterId }}" {% if setter.getSetterId == puzzleNow.getDokuSetterId %}selected{% endif %}>{{ setter.getSetterName }}</option>
-                {% endfor %}
-            </select>
-            <div>
-                <button type="submit" name="unset:editSudoku"
-                        class="bg-[#4F46E5] w-auto mt-3 p-2 rounded-md text-white font-bold cursor-pointer hover:bg-[#1811E5]">
-                    Submit
-                </button>
+
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg">
+                <!-- Setter Selection -->
+                <div class="md:col-span-5 flex flex-col gap-space-xs">
+                    <label class="label-style" for="puzzleName">
+                        <span class="material-symbols-outlined text-sm text-primary">eyeglasses</span>
+                        Puzzle Name
+                    </label>
+                    <div class="relative bg-surface-container-lowest flex items-center">
+                        <input class="w-full bg-transparent font-label-md text-label-md text-on-surface py-space-sm px-space-md focus:outline-none focus:bg-surface-container-high transition-colors"
+                               id="puzzleName"
+                               type="text"
+                               name="str:doku_title" value="{{ puzzleNow.getDokuTitle }}" autocomplete="off" required/>
+                    </div>
+                </div>
+                <!-- Difficulty -->
+                <div class="md:col-span-3 flex flex-col gap-space-xs">
+                    <label class="label-style" for="diffRating">
+                        <span class="material-symbols-outlined text-sm text-primary">query_stats</span>
+                        Difficulty
+                    </label>
+                    <div class="relative bg-surface-container-lowest flex items-center">
+                        <input class="w-full bg-transparent font-label-md text-label-md text-on-surface py-space-sm px-space-md focus:outline-none focus:bg-surface-container-high transition-colors"
+                               id="diffRating"
+                               max="5"
+                               min="1"
+                               value="{{ puzzleNow.getDokuStars }}"
+                               type="number"
+                               name="int:doku_stars" required/>
+                        <span class="font-label-sm text-label-sm text-secondary pr-space-md select-none">/5 stars</span>
+                    </div>
+                </div>
+
+            </div>
+            <!-- Row 2: Logic Variants & Constraints (Multi-Select Matrix) -->
+            <div class="flex flex-col gap-space-sm bg-surface-container-low p-space-md">
+                <div class="flex items-center justify-between">
+                    <div class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider flex items-center gap-space-xs">
+                        <span class="material-symbols-outlined text-sm text-primary">grain</span>
+                        Variants (Select Any Amount)
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-space-sm pt-space-xs">
+                    <!-- Checkbox 1 -->
+                    {% for variant in variants %}
+                        <label class="flex items-center gap-space-sm p-space-sm bg-surface-cream hover:bg-surface-container transition-colors cursor-pointer select-none">
+                            <input class="variant-filter accent-primary w-4 h-4 cursor-pointer"
+                                   name="int:variant_id[]"
+                                   type="checkbox"
+                                   value="{{ variant.getVariantId }}" {% if variant.getVariantName in puzzleNow.getDokuVariantNames %}checked{% endif %} {% if variant.getVariantId == 42 %}checked{% endif %}
+                                   {% if variant.getVariantId == 42 %}checked {% endif %} />
+                            <span class="font-label-md text-label-md text-on-surface">{{ variant.getVariantName }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Row 4: Action Buttons with Architectural Focus styling -->
+            <div class="flex flex-col sm:flex-row items-center justify-end gap-space-md pt-space-sm">
+                <div class="flex items-center gap-space-md w-full sm:w-auto">
+                    <!-- Primary Action Button -->
+                    <button class="w-fit sm:w-auto font-label-md text-label-md px-space-xl py-space-sm bg-primary-container text-on-primary hover:bg-inverse-surface transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 flex items-center justify-center gap-space-xs uppercase tracking-wider shadow-sm"
+                            id="searchSubmitBtn"
+                            type="submit"
+                            name="unset:editSudoku">
+                        <span class="material-symbols-outlined text-lg">add_circle</span>
+                        <span>Edit Puzzle</span>
+                    </button>
+                </div>
             </div>
         </form>
-    </div>
-
+    </section>
 {% endblock %}
