@@ -123,7 +123,8 @@
                             <input class="variant-filter accent-primary w-4 h-4 cursor-pointer"
                                    name="int:variant_id[]"
                                    type="checkbox"
-                                   value="{{ variant.getVariantId }}"/>
+                                   value="{{ variant.getVariantId }}"
+                                   {% if variant.getVariantId == 42 %}checked {% endif %}/>
                             <span class="font-label-md text-label-md text-on-surface">{{ variant.getVariantName }} &lpar;{{ variant.getVariantCount }}&rpar;</span>
                         </label>
                     {% endfor %}
