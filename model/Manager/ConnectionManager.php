@@ -32,8 +32,9 @@
             if ($login) {
                 $_SESSION["id"] = session_id();
                 $_SESSION["user_id"] = $user["doku_user_id"];
-                $_SESSION["user_name"] = $user["doku_username"];
+                $_SESSION["user_name-doku"] = $user["doku_username"];
                 $_SESSION["roles"] = $user["doku_user_roles"];
+                $_SESSION["project_name"] = PROJECT_NAME;
                 unset($user["doku_password"], $user["doku_user_created"], $user["doku_ip"]);
                 return new DokuUserMapping($user);
             }
