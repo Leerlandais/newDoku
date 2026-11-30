@@ -22,7 +22,7 @@
         <!-- Structural Ink Rule along top -->
         <form method="POST">
         <div class="absolute top-0 left-0 right-0 h-1"></div>
-            <input type="hidden" name="csrf:csrf_token" value="{{ csrfToken }}"/>
+            <input type="hidden" name="csrf:csrf_token" value="{{ csrfToken }}" required/>
             <!-- Row 1: Setter & Timing Constraints -->
             <div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg">
                 <!-- Setter Selection -->
@@ -33,8 +33,7 @@
                     </label>
                     <div class="relative bg-surface-container-lowest">
                         <select class="w-full bg-transparent font-label-md text-label-md text-on-surface py-space-sm px-space-md appearance-none focus:outline-none focus:bg-surface-container-high transition-colors cursor-pointer"
-                                id="setterSelect" name="int:doku_setter_id">
-                            <option selected disabled>All Setters</option>
+                                id="setterSelect" name="int:doku_setter_id" required>
                             {% for setter in setters %}
                                 <option value="{{ setter.getSetterId }}">{{ setter.getSetterName }} &lpar;{{ setter.getSetterCount }}&rpar;</option>
                             {% endfor %}
@@ -55,7 +54,7 @@
                                min="1"
                                placeholder="e.g. 45"
                                type="number"
-                               name="int:doku_duration"/>
+                               name="int:doku_duration" required/>
                         <span class="font-label-sm text-label-sm text-secondary pr-space-md select-none">MINUTES</span>
                     </div>
                 </div>
@@ -87,7 +86,7 @@
                         <input class="w-full bg-transparent font-label-md text-label-md text-on-surface py-space-sm px-space-md focus:outline-none focus:bg-surface-container-high transition-colors"
                                id="puzzleName"
                                type="text"
-                               name="str:doku_title" autocomplete="off"/>
+                               name="str:doku_title" autocomplete="off" required/>
                     </div>
                 </div>
                 <!-- Difficulty -->
@@ -102,7 +101,7 @@
                                max="5"
                                min="1"
                                type="number"
-                               name="int:doku_stars"/>
+                               name="int:doku_stars" required/>
                         <span class="font-label-sm text-label-sm text-secondary pr-space-md select-none">/5 stars</span>
                     </div>
                 </div>
@@ -124,7 +123,7 @@
                                    name="int:variant_id[]"
                                    type="checkbox"
                                    value="{{ variant.getVariantId }}"
-                                   {% if variant.getVariantId == 42 %}checked {% endif %}/>
+                                   {% if variant.getVariantId == 42 %}checked {% endif %} />
                             <span class="font-label-md text-label-md text-on-surface">{{ variant.getVariantName }} &lpar;{{ variant.getVariantCount }}&rpar;</span>
                         </label>
                     {% endfor %}
