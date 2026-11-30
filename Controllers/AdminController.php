@@ -107,9 +107,10 @@ class AdminController extends Abstract\AbstractController
         $variants = $this->dokuManager->getAllVariants();
 
         if (isset($_POST["unset:addSudoku"])) {
-            $this->verifyCsrfToken($_POST['csrf:csrf_token']);
-            $dokuVariants = $_POST["int:variant"];
-            unset($_POST["int:variant"]);
+          //  die(var_dump($_POST));
+           // $this->verifyCsrfToken($_POST['csrf:csrf_token']);
+            $dokuVariants = $_POST["int:variant_id"];
+            unset($_POST["int:variant_id"]);
             $cleanedData = $this->preparePostData($_POST);
             $addSoduku = $this->adminManager->addSudoku($cleanedData);
             if ($addSoduku) {
@@ -121,6 +122,17 @@ class AdminController extends Abstract\AbstractController
             header("Location: ?route=showDetails&id=$addSoduku");
             exit();
 
+        }
+
+        $counts = [];
+        $variantCounter = $this->dokuManager->countPuzzlesByVariant();
+        foreach ($variantCounter as $row) {
+            $counts[$row['doku_variant']] = $row['count'];
+        }
+        foreach ($variants as $variant) {
+            $variantId = $variant->getVariantId();
+
+            $variant->setVariantCount($counts[$variantId] ?? 0);
         }
         echo $this->twig->render("private/private.addSudoku.html.twig", [
             "systemMessage" => $systemMessage,
