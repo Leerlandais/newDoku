@@ -35,7 +35,7 @@
                         <select class="w-full bg-transparent font-label-md text-label-md text-on-surface py-space-sm px-space-md appearance-none focus:outline-none focus:bg-surface-container-high transition-colors cursor-pointer"
                                 id="setterSelect" name="int:doku_setter_id" required>
                             {% for setter in setters %}
-                                <option value="{{ setter.getSetterId }}">{{ setter.getSetterName }} &lpar;{{ setter.getSetterCount }}&rpar;</option>
+                                <option value="{{ setter.getSetterId }}" {% if setter.getSetterId == setterId %}selected{% endif %}>{{ setter.getSetterName }} &lpar;{{ setter.getSetterCount }}&rpar;</option>
                             {% endfor %}
                         </select>
                         <span class="material-symbols-outlined absolute right-space-md top-1/2 -translate-y-1/2 pointer-events-none text-secondary text-lg">expand_more</span>
