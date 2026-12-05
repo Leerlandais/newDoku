@@ -44,22 +44,6 @@
                                         <span class="font-label-sm text-label-sm text-secondary ml-1.5 font-semibold">{{ stars }} / 5</span>
                                     </div>
                                 {% endif %}
-                                {% if "ROLE_SUPER" in sessionRole %}
-                                    <form method="post">
-                                        <label>
-                                            <select name="int:doku_stars" class="select-standard">
-                                                <option selected disabled></option>
-                                                <option value="1">1</option>
-                                                <option value="2">2</option>
-                                                <option value="3">3</option>
-                                                <option value="4">4</option>
-                                                <option value="5">5</option>
-                                            </select>
-                                        </label>
-                                        <input type="hidden" name="csrf:csrf_token" value="{{ csrfToken }}">
-                                        <button type="submit" name="unset:updateStars" class="button-style">Go</button>
-                                    </form>
-                                {% endif %}
                             </div>
                             <a href="{{ puzzle.getDokuUrl }}" target="_blank" class="w-fit"><h1
                                         class="h1-style">{{ puzzle.getDokuTitle }}</h1></a>
