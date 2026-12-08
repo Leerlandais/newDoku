@@ -54,7 +54,7 @@ $stmt->execute();
     public function getAllPuzzles(int $pageCounter) : array|false
     {
         if($pageCounter < 1) $pageCounter = 1;
-        $offset = ($pageCounter - 1) * 20;
+        $offset = ($pageCounter - 1) * 50;
 
         $query = $this->db->prepare("SELECT 
     dd.*,
@@ -68,7 +68,7 @@ LEFT JOIN doku_has_variant dhv
 LEFT JOIN doku_variants dv 
     ON dhv.doku_variant = dv.variant_id
 GROUP BY dd.doku_id
-ORDER BY dd.doku_id DESC LIMIT 20 OFFSET :offset");
+ORDER BY dd.doku_id DESC LIMIT 50 OFFSET :offset");
         $query->bindParam(":offset", $offset, \PDO::PARAM_INT);
         $query->execute();
         $dokus = [];
