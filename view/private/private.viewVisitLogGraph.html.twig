@@ -1,0 +1,251 @@
+{% extends "template.html.twig" %}
+{% block title %}{{ parent() }}Log Graph{% endblock %}
+{% block dumpArea %}
+
+{% endblock %}
+{% block content %}
+
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-8 space-y-8">
+<!-- Page Header -->
+<section class="border-b border-outline-variant pb-6">
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Site Visits &amp; Traffic</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-2xl">
+        Tracking weekly and monthly visitor engagement across The Variant Log archive.
+      </p>
+</section>
+
+<!-- Main Line Graph Card -->
+<section aria-label="Visitor Traffic Trend" class="bg-surface-container-lowest border border-outline-variant p-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-outline-variant pb-4 mb-6">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Visitor Traffic Trend</h2>
+</div>
+<!-- Segmented Toggle Button Group -->
+<div aria-label="Timeframe toggle" class="inline-flex border border-outline-variant bg-surface-cream p-0.5 gap-x-2" role="group">
+    <a href="?route=viewVisitLogGraph&viewType=day" class="px-4 py-1.5 font-label-md text-label-md bg-primary-container text-on-primary transition-colors duration-150 focus-ring" id="btn-daily" onclick="setChartMode('daily')" type="button">
+        Daily
+    </a>
+    <a href="?route=viewVisitLogGraph&viewType=week" class="px-4 py-1.5 font-label-md text-label-md bg-primary-container text-on-primary transition-colors duration-150 focus-ring" id="btn-weekly" onclick="setChartMode('weekly')" type="button">
+            Weekly
+          </a>
+<a href="?route=viewVisitLogGraph&viewType=month" class="px-4 py-1.5 font-label-md text-label-md bg-primary-container text-on-primary transition-colors duration-150 focus-ring" id="btn-monthly" onclick="setChartMode('monthly')" type="button">
+            Monthly
+          </a>
+</div>
+</div>
+<!-- Vector SVG Line Graph -->
+<div class="relative w-full overflow-x-auto">
+<div class="min-w-[640px]">
+
+    <svg aria-label="Visitor traffic trend"
+         class="w-full h-auto block"
+         id="traffic-svg"
+         role="img"
+         viewBox="0 0 800 300">
+
+        <defs>
+            <linearGradient id="tealAreaGradient"
+                            x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#0F766E"
+                      stop-opacity="0.20"/>
+                <stop offset="100%" stop-color="#0F766E"
+                      stop-opacity="0.01"/>
+            </linearGradient>
+        </defs>
+
+        <g id="chart-grid"></g>
+        <path id="chart-area"
+              fill="url(#tealAreaGradient)"></path>
+        <path id="chart-line"
+              fill="none"
+              stroke="#0F766E"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.5"></path>
+        <g id="chart-points"></g>
+        <g id="x-axis-labels"></g>
+
+    </svg>
+
+</div>
+</div>
+</section>
+<!-- 2-Column Breakdown Below the Graph -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Left Card: Top Visited Pages -->
+<div class="bg-surface-container-lowest border border-outline-variant p-6">
+<div class="border-b border-outline-variant pb-3 mb-4 flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-surface">Top Visited Pages</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">LAST 30 DAYS</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant font-label-sm text-label-sm text-on-surface-variant">
+<th class="py-2.5 pr-4 font-medium">PAGE PATH</th>
+<th class="py-2.5 px-4 font-medium text-right">VISITS</th>
+<th class="py-2.5 pl-4 font-medium w-32">SHARE</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-sm text-body-sm">
+<tr>
+<td class="py-3.5 pr-4 font-label-md text-label-md text-on-surface">/todays-solves</td>
+<td class="py-3.5 px-4 text-right font-label-md text-label-md text-on-surface">5,420</td>
+<td class="py-3.5 pl-4">
+<div class="w-full bg-surface-cream border border-outline-variant h-2">
+<div class="bg-primary-container h-full" style="width: 82%;"></div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="py-3.5 pr-4 font-label-md text-label-md text-on-surface">/puzzle/detail?id=#SUD-2841</td>
+<td class="py-3.5 px-4 text-right font-label-md text-label-md text-on-surface">3,890</td>
+<td class="py-3.5 pl-4">
+<div class="w-full bg-surface-cream border border-outline-variant h-2">
+<div class="bg-primary-container h-full" style="width: 60%;"></div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="py-3.5 pr-4 font-label-md text-label-md text-on-surface">/all-solved</td>
+<td class="py-3.5 px-4 text-right font-label-md text-label-md text-on-surface">2,910</td>
+<td class="py-3.5 pl-4">
+<div class="w-full bg-surface-cream border border-outline-variant h-2">
+<div class="bg-primary-container h-full" style="width: 45%;"></div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="py-3.5 pr-4 font-label-md text-label-md text-on-surface">/about</td>
+<td class="py-3.5 px-4 text-right font-label-md text-label-md text-on-surface">1,450</td>
+<td class="py-3.5 pl-4">
+<div class="w-full bg-surface-cream border border-outline-variant h-2">
+<div class="bg-primary-container h-full" style="width: 24%;"></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Card: Traffic Sources -->
+<div class="bg-surface-container-lowest border border-outline-variant p-6 flex flex-col justify-between">
+<div>
+<div class="border-b border-outline-variant pb-3 mb-4 flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-surface">Traffic Sources</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">REFERRAL SHARE</span>
+</div>
+<ul class="divide-y divide-outline-variant">
+<li class="py-3.5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-2.5 bg-primary-container inline-block"></span>
+<span class="font-body-md text-body-md text-on-surface">Direct / Bookmarks</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">42%</span>
+</li>
+<li class="py-3.5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-2.5 bg-secondary inline-block"></span>
+<span class="font-body-md text-body-md text-on-surface">CTC Discord</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">28%</span>
+</li>
+<li class="py-3.5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-2.5 bg-outline inline-block"></span>
+<span class="font-body-md text-body-md text-on-surface">Reddit r/sudoku</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">18%</span>
+</li>
+<li class="py-3.5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-2.5 bg-outline-variant inline-block"></span>
+<span class="font-body-md text-body-md text-on-surface">Search Engines</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">12%</span>
+</li>
+</ul>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>TOTAL VERIFIED SESSIONS</span>
+<span class="text-on-surface font-medium">14,820 (100%)</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Persistent Footer -->
+<footer class="bg-surface-cream dark:bg-inverse-surface border-t border-outline-variant dark:border-outline mt-auto">
+<div class="flex flex-col sm:flex-row justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 py-3 gap-3">
+<div class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+        The Variant Log — Cracking The Cryptic Solver Journal
+      </div>
+<div class="flex flex-wrap items-center gap-4 font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant">
+<span class="text-primary dark:text-inverse-primary font-medium">Keyboard Shortcuts</span>
+<span>R: Reset</span>
+<span>H: Hint</span>
+<span>Z: Undo</span>
+<span>Space: Pencil</span>
+</div>
+</div>
+</footer>
+<script>
+    function setChartMode(mode) {
+      const btnWeekly = document.getElementById('btn-weekly');
+      const btnMonthly = document.getElementById('btn-monthly');
+      const chartLine = document.getElementById('chart-line');
+      const chartArea = document.getElementById('chart-area');
+      const tooltipText = document.getElementById('tooltip-text');
+      const xAxisLabels = document.getElementById('x-axis-labels').querySelectorAll('text');
+
+      if (mode === 'weekly') {
+        btnWeekly.className = 'px-4 py-1.5 font-label-md text-label-md bg-primary-container text-on-primary transition-colors duration-150 focus-ring';
+        btnWeekly.setAttribute('aria-pressed', 'true');
+        btnMonthly.className = 'px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150 focus-ring';
+        btnMonthly.setAttribute('aria-pressed', 'false');
+
+        chartLine.setAttribute('d', 'M 90,144 L 185,131 L 280,109 L 375,118 L 470,92 L 565,83 L 660,69 L 755,78');
+        chartArea.setAttribute('d', 'M 90,144 L 185,131 L 280,109 L 375,118 L 470,92 L 565,83 L 660,69 L 755,78 L 755,250 L 90,250 Z');
+        tooltipText.textContent = 'Week 7: 4,120 visits';
+
+        const labels = ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8'];
+        xAxisLabels.forEach((el, idx) => { el.textContent = labels[idx]; });
+      } else {
+        btnMonthly.className = 'px-4 py-1.5 font-label-md text-label-md bg-primary-container text-on-primary transition-colors duration-150 focus-ring';
+        btnMonthly.setAttribute('aria-pressed', 'true');
+        btnWeekly.className = 'px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150 focus-ring';
+        btnWeekly.setAttribute('aria-pressed', 'false');
+
+        chartLine.setAttribute('d', 'M 90,168 L 185,152 L 280,140 L 375,124 L 470,110 L 565,96 L 660,69 L 755,60');
+        chartArea.setAttribute('d', 'M 90,168 L 185,152 L 280,140 L 375,124 L 470,110 L 565,96 L 660,69 L 755,60 L 755,250 L 90,250 Z');
+        tooltipText.textContent = 'Sep: 14,820 visits';
+
+        const labels = ['Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'];
+        xAxisLabels.forEach((el, idx) => { el.textContent = labels[idx]; });
+      }
+    }
+    const visitData = [
+        {% for item in logGraph %}
+        {
+            period: {{ item.getPeriod|json_encode|raw }},
+            visits: {{ item.getVisits }}
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ];
+  </script>
+
+    {#
+        ADD THIS AFTER
+        <lineargradient id="tealAreaGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#0F766E" stop-opacity="0.16"></stop>
+<stop offset="100%" stop-color="#0F766E" stop-opacity="0.0"></stop>
+</lineargradient>
+    #}
+{% endblock %}
+
+
+
+{% block javascript %}
+{{ parent() }}
+<script src="{{ PUB_DIR }}scripts/drawGraph.js"></script>
+{% endblock %}

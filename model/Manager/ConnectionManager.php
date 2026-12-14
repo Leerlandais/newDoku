@@ -4,7 +4,7 @@
     use model\Abstract\AbstractManager;
     use model\Mapping\DokuConnectionLogsMapping;
     use model\Mapping\DokuUserMapping;
-
+    use model\Mapping\DokuLogGraphMapping;
     class ConnectionManager extends AbstractManager
     {
         public function logoutUser() : void
@@ -73,6 +73,23 @@
             }
 
             return $logs;
+        }
+
+        public function getLogsForGraph(string $range) : array|false
+        {
+
+            $query = $this->db->query("SELECT
+                                               {$range} AS period,
+                                            COUNT(*) AS visits
+                                            FROM doku_connection_logs
+                                            GROUP BY period
+                                            ORDER BY period");
+            $results = [];
+            while ($row = $query->fetch()) {
+                $results[] = new DokuLogGraphMapping($row);
+            }
+            if(empty($results)) return false;
+            return $results;
         }
 
 

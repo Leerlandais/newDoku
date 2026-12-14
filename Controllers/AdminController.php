@@ -293,4 +293,35 @@ class AdminController extends Abstract\AbstractController
         ]);
     }
 
+    public function viewVisitLogGraph(array $getParams): void
+    {
+        global $sessionRole, $systemMessage, $sessionExpiresAt;
+        $this->checkPermissions("ROLE_ADMIN", $sessionRole);
+        if(isset($getParams["viewType"]) && in_array($getParams["viewType"], ["day", "month", "week"])){
+            $viewType = $getParams["viewType"];
+        }else {
+            $viewType = "week";
+        }
+        $logs = $this->connectionManager->getAllLogs();
+        $logCount = count($logs);
+
+        $groupBy = match ($viewType) {
+            'day'   => "DATE(log_date)",
+            'month' => "DATE_FORMAT(log_date, '%Y-%m')",
+            default => "YEARWEEK(log_date, 3)"
+        };
+        $logGraph = $this->connectionManager->getLogsForGraph($groupBy);
+
+        echo $this->twig->render("private/private.viewVisitLogGraph.html.twig", [
+            "systemMessage" => $systemMessage,
+            "sessionRole" => $sessionRole,
+            "logs" => $logs,
+            "logCount" => $logCount,
+            "logGraph" => $logGraph,
+            "viewType" => $viewType,
+            "sessionExpiresAt" => $sessionExpiresAt,
+        ]);
+
+    }
+
 }
