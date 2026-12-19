@@ -241,4 +241,18 @@ GROUP BY dd.doku_id");
         if(!$setter) return false;
         return $setter["setter_id"];
     }
+
+    public function getAllImagelessPuzzles() : array|false
+    {
+        $stmt = $this->db->query("SELECT dd.doku_id FROM `doku_dokus` dd
+                                        LEFT JOIN doku_has_image di
+                                        ON dd.doku_id = di.doku_id
+                                        WHERE di.img_location is NULL");
+        $results = [];
+        while ($result = $stmt->fetch()) {
+            $results[] = $result["doku_id"];
+        }
+        if(empty($results)) return false;
+        return $results;
+    }
 }

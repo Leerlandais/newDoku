@@ -33,11 +33,13 @@ class AdminController extends Abstract\AbstractController
         $ip = $_SERVER['REMOTE_ADDR'];
         $this->connectionManager->logConnection($ip, "Admin");
         $this->checkIpForBan($ip);
+        $imageless = $this->dokuManager->getAllImagelessPuzzles();
         echo $this->twig->render("private/private.admin.html.twig", [
             "systemMessage" => $systemMessage,
             "sessionRole" => $sessionRole,
             "csrfToken" => $this->csrfToken,
-            "sessionExpiresAt" => $sessionExpiresAt
+            "sessionExpiresAt" => $sessionExpiresAt,
+            "imageless" => $imageless,
         ]);
     }
 
