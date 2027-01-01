@@ -80,7 +80,7 @@ class SearchManager extends AbstractManager
                     ON dd.doku_id = dhv.doku_id
                 LEFT JOIN doku_variants dv 
                     ON dhv.doku_variant = dv.variant_id
-                WHERE dd.doku_duration <= :duration
+                WHERE dd.doku_duration >= :duration
                 GROUP BY dd.doku_id
                 ORDER BY dd.doku_id DESC");
         $stmt->bindParam(":duration", $duration, \PDO::PARAM_INT);
