@@ -1,6 +1,7 @@
 {% extends 'template.html.twig' %}
 {% block title %}{{ parent() }}Results{% endblock %}
 {% block dumpArea %}
+
 {% endblock %}
 {% block content %}
 
@@ -26,7 +27,7 @@
                         <h2 class="font-headline-md text-headline-md text-on-surface">Puzzles found by Name</h2>
                     </div>
                 </header>
-                {% if puzzles["byTitle"] %}
+                {% if puzzles["doku_title"] %}
                     <div class="overflow-x-auto">
                         <table class="w-full text-left font-body-sm text-body-sm">
                             <thead>
@@ -39,7 +40,7 @@
                             </tr>
                             </thead>
                             <tbody>
-                            {% for puzzle in puzzles["byTitle"] %}
+                            {% for puzzle in puzzles["doku_title"] %}
                                 <tr class="hover:bg-surface-container-low/60 transition-colors">
                                     <td class="py-space-md px-space-md font-label-md text-label-md text-primary font-semibold whitespace-nowrap">
                                         &num; {{ puzzle.getDokuId }}
@@ -87,7 +88,7 @@
                         <h2 class="font-headline-md text-headline-md text-on-surface">Puzzles found by Setter</h2>
                     </div>
                 </header>
-            {% if puzzles["bySetter"] %}
+            {% if puzzles["doku_setter_id"] %}
                 <div class="overflow-x-auto">
                     <table class="w-full text-left font-body-sm text-body-sm">
                         <thead>
@@ -100,7 +101,7 @@
                         </tr>
                         </thead>
                         <tbody>
-                        {% for puzzle in puzzles["bySetter"] %}
+                        {% for puzzle in puzzles["doku_setter_id"] %}
                         <tr class="hover:bg-surface-container-low/60 transition-colors">
                             <td class="py-space-md px-space-md font-label-md text-label-md text-primary font-semibold whitespace-nowrap">
                                 &num;{{ puzzle.getDokuId }}
@@ -148,7 +149,7 @@
                         <h2 class="font-headline-md text-headline-md text-on-surface">Puzzles found by Duration</h2>
                     </div>
                 </header>
-                    {% if puzzles["byDuration"] %}
+                    {% if puzzles["doku_duration"] %}
                 <div class="overflow-x-auto">
                     <table class="w-full text-left font-body-sm text-body-sm">
                         <thead>
@@ -161,7 +162,7 @@
                         </tr>
                         </thead>
                         <tbody>
-                        {% for puzzle in puzzles["byDuration"] %}
+                        {% for puzzle in puzzles["doku_duration"] %}
                         <tr class="hover:bg-surface-container-low/60 transition-colors">
                             <td class="py-space-md px-space-md font-label-md text-label-md text-primary font-semibold whitespace-nowrap">
                                 {{ puzzle.getDokuId }}
@@ -201,6 +202,7 @@
                 {{ nothingFound }}
                 {% endif %}
             </article>
+            {#
             <!-- Table 4: Puzzles found by Date (EMPTY STATE REQUIREMENT) -->
             <article class="bg-surface-cream shadow-sm flex flex-col overflow-hidden">
                 <header class="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-space-sm">
@@ -262,6 +264,7 @@
                     {{ nothingFound }}
                 {% endif %}
             </article>
+             #}
             <!-- Table 5: Puzzles found by Rating -->
             <article class="bg-surface-cream shadow-sm flex flex-col overflow-hidden">
                 <header class="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-space-sm">
@@ -270,7 +273,7 @@
                         <h2 class="font-headline-md text-headline-md text-on-surface">Puzzles found by Rating</h2>
                     </div>
                 </header>
-                {% if puzzles["byStars"] %}
+                {% if puzzles["doku_stars"] %}
                 <div class="overflow-x-auto">
                     <table class="w-full text-left font-body-sm text-body-sm">
                         <thead>
@@ -282,7 +285,7 @@
                         </tr>
                         </thead>
                         <tbody>
-                        {% for puzzle in puzzles["byStars"] %}
+                        {% for puzzle in puzzles["doku_stars"] %}
                         <tr class="hover:bg-surface-container-low/60 transition-colors">
                             <td class="py-space-md px-space-md font-label-md text-label-md text-primary font-semibold whitespace-nowrap">
                                 &num;{{ puzzle.getDokuId }}
@@ -328,7 +331,7 @@
                         <h2 class="font-headline-md text-headline-md text-on-surface">Puzzles found by Variant Type</h2>
                     </div>
                 </header>
-                {% if puzzles["byVariant"] %}
+                {% if puzzles["variant_ids"]["doku_variant"] %}
                 <div class="overflow-x-auto">
                     <table class="w-full text-left font-body-sm text-body-sm">
                         <thead>
@@ -341,7 +344,7 @@
                         </tr>
                         </thead>
                         <tbody>
-                        {% for puzzle in puzzles["byVariant"] %}
+                        {% for puzzle in puzzles["variant_ids"]["doku_variant"] %}
                         <tr class="hover:bg-surface-container-low/60 transition-colors">
                             <td class="py-space-md px-space-md font-label-md text-label-md text-primary font-semibold whitespace-nowrap">
                                 &num;{{ puzzle.getDokuId }}

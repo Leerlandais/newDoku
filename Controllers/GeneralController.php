@@ -121,12 +121,24 @@ class GeneralController extends Abstract\AbstractController
 
         if (isset($_POST["unset:searchPuzzles"])) {
             $cleanedData = $this->preparePostData($_POST);
-            $cleanedData = array_filter($cleanedData, fn($value) => $value !== null && $value !== 0 && $value !== "");
-
-            $searchResults = $this->runSearch($cleanedData);
-            $searchResults = array_filter($searchResults, fn($value) => $value !== false);
-            $searchOptions = ["byTitle", "bySetter", "byDuration", "byStars", "byVariant", "byDate"
+            $possibleSearchParams = [
+                "doku_title" =>$cleanedData["doku_title"] ?? null,
+                "doku_setter_id" => $cleanedData["doku_setter_id"] ?? null,
+                "doku_duration" => $cleanedData["doku_duration"] ?? null,
+                "doku_stars" => $cleanedData["doku_stars"] ?? null,
+                "doku_start" => $cleanedData["doku_start"] ?? null,
+                "doku_end" => $cleanedData["doku_end"] ?? null,
+                "variant_ids" => $cleanedData["variant_id"] ?? null,
             ];
+            $actualSearchParams = [];
+            $searchResults = [];
+            foreach ($possibleSearchParams as $key => $value) {
+                if(!empty($value)) $actualSearchParams[] = [$key, $value];
+            }
+            foreach ($actualSearchParams as $searchParam) {
+                $searchResults[$searchParam[0]] = $this->searchManager->runSearch($searchParam);
+            }
+
 
             echo $this->twig->render("public/public.searchResults.html.twig", [
                 "sessionRole" => $sessionRole,
@@ -134,7 +146,7 @@ class GeneralController extends Abstract\AbstractController
                 "csrfToken" => $this->csrfToken,
                 "puzzles" => $searchResults,
                 "sessionExpiresAt" => $sessionExpiresAt,
-                "searchOptions" => $searchOptions,
+                "searchOptions" => $possibleSearchParams,
             ]);
             exit();
 
@@ -310,69 +322,7 @@ class GeneralController extends Abstract\AbstractController
         exit();
     }
 
-    private function runSearch(array $data): array|false|DokuDokusMapping
-    {
 
-        $resultsArray = [];
-        if (isset($data["doku_title"])) {
-            $resultsArray["byTitle"] = $this->searchManager->getPuzzleByTitle($data["doku_title"]);
-        } else {
-            $resultsArray["byTitle"] = false;
-        }
-        if (isset($data["doku_setter_id"])) {
-            $resultsArray["bySetter"] = $this->searchManager->getPuzzlesBySetter($data["doku_setter_id"]);
-        } else {
-            $resultsArray["bySetter"] = false;
-        }
-
-        if (isset($data["doku_duration"])) {
-            $resultsArray["byDuration"] = $this->searchManager->getPuzzlesByDuration($data["doku_duration"]);
-        } else {
-            $resultsArray["byDuration"] = false;
-        }
-        if (isset($data["doku_stars"])) {
-            $resultsArray["byStars"] = $this->searchManager->getPuzzleByStars($data["doku_stars"]);
-        } else {
-            $resultsArray["byStars"] = [];
-        }
-
-        if (isset($data["doku_stars_min"])) {
-            $resultsArray["byStarsMin"] = $this->searchManager->getPuzzleByStars($data["doku_stars_min"], true);
-        } else {
-            $resultsArray["byStarsMin"] = false;
-        }
-
-        if (isset($data["variant_id"])) {
-            $resultsArray["byVariant"] = $this->searchManager->getPuzzlesByVariant($data["variant_id"]);
-        } else {
-            $resultsArray["byVariant"] = false;
-        }
-        $stopIt = false;
-        if (isset($data["doku_start"]) && isset($data["doku_end"])) {
-            if (substr($data["doku_start"], 0, 10) == "2026-09-06" &&
-                substr($data["doku_end"], 0, 10) == date("Y-m-d")) {
-                $stopIt = true;
-                if (count($data) < 3) {
-                    header("Location: ?route=viewAll");
-                }
-            }
-            $resultsArray["byDate"] = $this->searchManager->getPuzzlesByDate($data["doku_start"], $data["doku_end"]);
-        }
-        if ($stopIt) $resultsArray["byDate"] = false;
-
-
-        foreach (array_merge(
-                     $resultsArray["byStars"] ?: [],
-                     $resultsArray["byStarsMin"] ?: []
-                 ) as $puzzle) {
-            $resultsArray["byStars"][$puzzle->getDokuId()] = $puzzle;
-        }
-
-        $resultsArray["byStars"] = array_values($resultsArray["byStars"]);
-        unset($resultsArray["byStarsMin"]);
-        return $resultsArray;
-
-    }
 
     public function searchByStars(array $getParams): void
     {
