@@ -2,8 +2,10 @@
 
 namespace model\Manager;
 
+use InvalidArgumentException;
 use model\Abstract\AbstractManager;
 use model\Mapping\DokuDokusMapping;
+use model\MyPDO;
 
 class SearchManager extends AbstractManager
 {
@@ -220,5 +222,55 @@ class SearchManager extends AbstractManager
         }
         if(empty($puzzles)) return false;
         return $puzzles;
+    }
+
+    public function runSearch(array $data): array|false|DokuDokusMapping
+    {
+        $result =match ($data[0]) {
+            "doku_title" => $this->getPuzzleByTitle($data[1]),
+            "doku_setter_id" => $this->getPuzzlesBySetter($data[1]),
+            "doku_duration" => $this->getPuzzlesByDuration($data[1]),
+            "doku_stars" => $this->getPuzzleByStars($data[1]),
+            "variant_ids" => $this->parseVariantIds($data[1]),
+            default => false,
+        };
+        return $result;
+      /*
+        if(!is_array($data[1])) {
+            $allowedColumns = ['doku_title', 'doku_setter_id', 'doku_stars', 'doku_duration', 'doku_start', 'doku_end'];
+
+            if (!in_array($data[0], $allowedColumns, true)) {
+                throw new InvalidArgumentException('Invalid search parameter');
+            }
+
+                $stmt = $this->db->prepare(
+                    "SELECT * FROM doku_dokus WHERE {$data[0]} LIKE :searchValue"
+                );
+
+                $stmt->bindValue(":searchValue", "%" . $data[1] . "%");
+                $stmt->execute();
+                var_dump($stmt);
+                $results = [];
+
+                while ($result = $stmt->fetch()) {
+                    $results[] = new DokuDokusMapping($result);
+                }
+                if (empty($results)) return false;
+                return $results;
+
+        }
+        return false;
+      */
+    }
+
+    private function parseVariantIds(array $variantIds) : array|false
+    {
+
+        foreach ($variantIds as $variantId) {
+            $result["doku_variant"] = $this->getPuzzlesByVariantId($variantId);
+        }
+
+        if(empty($result)) return false;;
+        return $result;
     }
 }
